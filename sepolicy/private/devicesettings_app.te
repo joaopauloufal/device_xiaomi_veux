@@ -12,7 +12,6 @@ allow devicesettings_app {
   audio_service
   autofill_service
   cameraserver_service
-  cameraserver_service
   content_capture_service
   device_state_service
   drmserver_service
