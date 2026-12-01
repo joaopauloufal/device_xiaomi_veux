@@ -41,8 +41,8 @@ static camera_metadata_t* patch_rear_camera_metadata(const camera_metadata_t* or
             (format == HAL_PIXEL_FORMAT_YCbCr_420_888 ||
              format == HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED)) {
             if (height < 1080) {
-                ALOGI("Replacing stream fmt=0x%x %dx%d -> 1920x1080", format, width, height);
-                configs[i + 1] = 1920;
+                ALOGI("Replacing stream fmt=0x%x %dx%d -> 1440x1080", format, width, height);
+                configs[i + 1] = 1440;
                 configs[i + 2] = 1080;
                 modified = true;
             }
