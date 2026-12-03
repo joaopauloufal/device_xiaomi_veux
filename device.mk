@@ -335,8 +335,7 @@ PRODUCT_PACKAGES += \
     TelephonyOverlayCOMMON \
     ApertureOverlay \
     ApertureQRScannerOverlay \
-    ApertureIconOverlay \
-    NexusLauncherOverlayCOMMON
+    ApertureIconOverlay
 
 PRODUCT_PACKAGES += \
     FrameworkOverlayVEUX \
