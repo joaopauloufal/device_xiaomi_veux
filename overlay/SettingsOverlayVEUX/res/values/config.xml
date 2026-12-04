@@ -40,7 +40,7 @@
      frameworks/base/core/res/res/values/config.xml's config_availableColorModes are shown. -->
     <integer-array name="config_color_mode_options_values">
         <item>0</item> <!-- COLOR_MODE_NATURAL -->
-        <item>1</item> <!-- COLOR_MODE_BOOSTED -->
+        <item>1</item> z<!-- COLOR_MODE_BOOSTED -->
         <item>2</item> <!-- COLOR_MODE_SATURATED -->
         <item>3</item> <!-- COLOR_MODE_AUTOMATIC -->
     </integer-array>
