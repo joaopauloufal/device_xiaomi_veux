@@ -139,7 +139,7 @@
          The color space COLOR_MODE_DEFAULT (0) lets the system select the most appropriate
          composition color space for currently displayed content. Other values (e.g.,
          COLOR_MODE_SRGB) override system selection; these other color spaces must be supported by
-         the device for for display composition.
+         the device for display composition.
          If a color mode does not have a corresponding color space specified in this array, the
          currently set composition color space will not be modified.-->
     <integer-array name="config_displayCompositionColorModes">
