@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_mode_option_natural">Natural</string>
+    <string name="color_mode_option_boosted">Boosted</string>
+    <string name="color_mode_option_saturated">Saturated</string>
+    <string name="color_mode_option_automatic">Adaptive</string>
+</resources>
