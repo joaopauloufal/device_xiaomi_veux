@@ -91,6 +91,14 @@
         <item>20000</item>
     </integer-array>
 
+    <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
+    <integer-array name="config_availableColorModes">
+        <item>0</item>   <!-- COLOR_MODE_NATURAL -->
+        <item>1</item>   <!-- COLOR_MODE_BOOSTED -->
+        <item>256</item> <!-- "Saturated" -->
+        <item>258</item> <!-- "Vivid" -->
+    </integer-array>
+
     <!-- Default files to pin via Pinner Service -->
     <string-array name="config_defaultPinnerServiceFiles" translatable="false">
         <item>"/apex/com.android.art/javalib/core-oj.jar"</item>
@@ -137,8 +145,8 @@
     <integer-array name="config_displayCompositionColorModes">
         <item>0</item> <!-- COLOR_MODE_NATURAL -->
         <item>1</item> <!-- COLOR_MODE_BOOSTED -->
-        <item>2</item> <!-- COLOR_MODE_SATURATED -->
-        <item>3</item> <!-- COLOR_MODE_AUTOMATIC -->
+        <item>256</item> <!-- "Saturated" -->
+        <item>258</item> <!-- "Vivid" -->
     </integer-array>
     <integer-array name="config_displayCompositionColorSpaces">
         <item>0</item> <!-- COLOR_MODE_DEFAULT    -->
