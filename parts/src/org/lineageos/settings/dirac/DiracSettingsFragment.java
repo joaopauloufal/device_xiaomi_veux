@@ -109,19 +109,34 @@ public class DiracSettingsFragment extends PreferenceFragment implements
     }
 
     @Override
-    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-        mSwitchBar.setChecked(isChecked);
+    public void onResume() {
+        super.onResume();
+        if (mDiracUtils != null && mSwitchBar != null) {
+            boolean enhancerEnabled = mDiracUtils.isDiracEnabled();
+            boolean hifiEnable = mDiracUtils.getHifiMode();
+            mSwitchBar.setChecked(enhancerEnabled);
+            mHifi.setEnabled(enhancerEnabled);
+            mHeadsetType.setEnabled(!hifiEnable && enhancerEnabled);
+            mPreset.setEnabled(!hifiEnable && enhancerEnabled);
+            mScenes.setEnabled(enhancerEnabled);
+        }
+    }
 
+    @Override
+    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
         if (mDiracUtils == null) return;
+
         mDiracUtils.setEnabled(isChecked);
-        mHifi.setEnabled(isChecked);
-        mHeadsetType.setEnabled(isChecked);
-        mPreset.setEnabled(isChecked);
-        mScenes.setEnabled(isChecked);
 
         if (!isChecked) {
             mHifi.setChecked(false);
             mDiracUtils.setHifiMode(0);
         }
+
+        boolean hifiEnable = isChecked && mDiracUtils.getHifiMode();
+        mHifi.setEnabled(isChecked);
+        mHeadsetType.setEnabled(!hifiEnable && isChecked);
+        mPreset.setEnabled(!hifiEnable && isChecked);
+        mScenes.setEnabled(isChecked);
     }
 }
