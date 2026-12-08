@@ -1,3 +1,20 @@
 type proc_touchpanel, fs_type, proc_type;
 allow hal_power_default proc_touchpanel:dir search;
 allow hal_power_default proc_touchpanel:file rw_file_perms;
+
+# Permite controle de frequencia da CPU (policy0 e policy6 / schedutil)
+allow hal_power_default sysfs_devices_system_cpu:dir search;
+allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
+
+# Permite controle de frequencia da GPU Adreno (kgsl-3d0)
+allow hal_power_default sysfs_kgsl:dir search;
+allow hal_power_default sysfs_kgsl:file rw_file_perms;
+
+# Permite controle de UCLAMP e latency_sensitive em /dev/cpuctl/ (Kernel 5.4)
+allow hal_power_default cgroup:dir search;
+allow hal_power_default cgroup:file rw_file_perms;
+allow hal_power_default cgroup_v2:dir search;
+allow hal_power_default cgroup_v2:file rw_file_perms;
+
+# Habilita o Power HAL ativar o bump_sample_rate durante EXPENSIVE_RENDERING ou FIXED_PERFORMANCE
+allow hal_power_default sysfs_htsr:file rw_file_perms;

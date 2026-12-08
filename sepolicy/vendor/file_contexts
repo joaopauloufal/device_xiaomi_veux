@@ -37,7 +37,7 @@
 /dev/goodix_fp                                                                 u:object_r:vendor_fingerprint_device:s0
 /dev/silead_fp                                                                 u:object_r:vendor_fingerprint_device:s0
 /dev/silead_stub                                                               u:object_r:vendor_fingerprint_device:s0
-/dev/spidev0.0                                                                 u:object_r:vendor_fingerprint_device:s0
+/dev/spidev[0-1]\.0                                                            u:object_r:vendor_fingerprint_device:s0
 /data/vendor/goodix(/.*)?                                                      u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor/silead(/.*)?                                                      u:object_r:fingerprint_vendor_data_file:s0
 /data/vendor_de/[0-9]+/goodix(/.*)?                                            u:object_r:fingerprint_vendor_data_file:s0
