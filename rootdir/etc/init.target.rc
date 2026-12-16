@@ -87,9 +87,6 @@ on late-fs
     wait_for_prop hwservicemanager.ready true
     mount_all --late
 
-    # Disable native stats collection service
-    stop statsd
-
 on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
     mkdir /data/vendor/thermal 0771 root system
@@ -213,9 +210,6 @@ on property:ro.vendor.display.svi=1 && property:sys.boot_completed=1
     start svi_on
 
 on property:sys.boot_completed=1
-    # Stop statsd once the boot is completed
-    stop statsd
-
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
 
@@ -224,15 +218,8 @@ on property:sys.boot_completed=1
     chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
     chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq
     chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_load
-    chown system system /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_load
     chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
     chown system system /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
-    chown system system /dev/cpuctl/top-app/cpu.uclamp.min
-    chown system system /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive
-    chown system system /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive
-    chown system system /dev/cpuctl/background/cpu.uclamp.max
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1

@@ -53,7 +53,7 @@
             "Values": [
                 "266000000",
                 "390000000",
-                "550000000",
+                "490000000",
                 "650000000"
             ],
             "DefaultIndex": 0,
@@ -64,82 +64,8 @@
             "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
             "Values": [
                 "840000000",
-                "550000000",
+                "490000000",
                 "390000000"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "Cpu6HispeedFreq",
-            "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_freq",
-            "Values": [
-                "1228800",
-                "1190400",
-                "1708800"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "Cpu6HispeedLoad",
-            "Path": "/sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_load",
-            "Values": [
-                "85",
-                "95"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "Cpu0HispeedLoad",
-            "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_load",
-            "Values": [
-                "90",
-                "95"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "TopAppUclampMin",
-            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
-            "Values": [
-                "0",
-                "25",
-                "50",
-                "70"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "TopAppLatencySensitive",
-            "Path": "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "ForegroundLatencySensitive",
-            "Path": "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "BackgroundUclampMax",
-            "Path": "/dev/cpuctl/background/cpu.uclamp.max",
-            "Values": [
-                "max",
-                "50",
-                "30"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -148,20 +74,8 @@
     "Actions": [
         {
             "PowerHint": "INTERACTION",
-            "Node": "TopAppUclampMin",
-            "Value": "25",
-            "Duration": 80
-        },
-        {
-            "PowerHint": "INTERACTION",
-            "Node": "TopAppLatencySensitive",
-            "Value": "1",
-            "Duration": 80
-        },
-        {
-            "PowerHint": "INTERACTION",
-            "Node": "Cpu6HispeedFreq",
-            "Value": "1708800",
+            "Node": "CPUBigClusterMinFreq",
+            "Value": "1516800",
             "Duration": 80
         },
         {
@@ -177,27 +91,15 @@
             "Duration": 1500
         },
         {
-            "PowerHint": "LAUNCH",
-            "Node": "TopAppUclampMin",
-            "Value": "70",
-            "Duration": 1500
-        },
-        {
-            "PowerHint": "LAUNCH",
-            "Node": "TopAppLatencySensitive",
-            "Value": "1",
-            "Duration": 1500
-        },
-        {
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinFreq",
-            "Value": "550000000",
+            "Value": "490000000",
             "Duration": 0
         },
         {
             "PowerHint": "EXPENSIVE_RENDERING",
-            "Node": "TopAppUclampMin",
-            "Value": "25",
+            "Node": "CPUBigClusterMinFreq",
+            "Value": "1516800",
             "Duration": 0
         },
         {
@@ -219,12 +121,6 @@
             "Duration": 0
         },
         {
-            "PowerHint": "FIXED_PERFORMANCE",
-            "Node": "TopAppUclampMin",
-            "Value": "50",
-            "Duration": 0
-        },
-        {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "CPULittleClusterMaxFreq",
             "Value": "1516800",
@@ -239,7 +135,7 @@
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
-            "Value": "550000000",
+            "Value": "490000000",
             "Duration": 0
         },
         {
@@ -261,27 +157,9 @@
             "Duration": 0
         },
         {
-            "PowerHint": "LOW_POWER",
-            "Node": "BackgroundUclampMax",
-            "Value": "30",
-            "Duration": 0
-        },
-        {
             "PowerHint": "CAMERA_STREAMING_LOW",
-            "Node": "Cpu6HispeedFreq",
-            "Value": "1190400",
-            "Duration": 0
-        },
-        {
-            "PowerHint": "CAMERA_STREAMING_LOW",
-            "Node": "Cpu6HispeedLoad",
-            "Value": "95",
-            "Duration": 0
-        },
-        {
-            "PowerHint": "CAMERA_STREAMING_LOW",
-            "Node": "Cpu0HispeedLoad",
-            "Value": "95",
+            "Node": "CPUBigClusterMaxFreq",
+            "Value": "1708800",
             "Duration": 0
         },
         {
@@ -291,21 +169,9 @@
             "Duration": 0
         },
         {
-            "PowerHint": "CAMERA_STREAMING_MID",
-            "Node": "ForegroundLatencySensitive",
-            "Value": "1",
-            "Duration": 0
-        },
-        {
             "PowerHint": "CAMERA_STREAMING_HIGH",
             "Node": "CPUBigClusterMinFreq",
             "Value": "1228800",
-            "Duration": 0
-        },
-        {
-            "PowerHint": "CAMERA_STREAMING_HIGH",
-            "Node": "ForegroundLatencySensitive",
-            "Value": "1",
             "Duration": 0
         }
     ]
