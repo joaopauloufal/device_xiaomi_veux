@@ -141,8 +141,8 @@ on boot
     chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
     chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq
     chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq
-    chown system system /sys/class/kgsl/kgsl-3d0/min_clock_mhz
-    chown system system /sys/class/kgsl/kgsl-3d0/max_clock_mhz
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
 
 #add perm for calib
     chmod 0777 /data/vendor/camera
