@@ -6,6 +6,10 @@ allow hal_power_default proc_touchpanel:file rw_file_perms;
 allow hal_power_default sysfs_devices_system_cpu:dir search;
 allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
 
+# Permite atravessar o symlink /sys/class/kgsl/kgsl-3d0/devfreq
+allow hal_power_default sysfs:dir search;
+allow hal_power_default sysfs:lnk_file read;
+
 # Permite controle de frequencia da GPU Adreno (kgsl-3d0)
 allow hal_power_default vendor_sysfs_kgsl:dir search;
 allow hal_power_default vendor_sysfs_kgsl:file rw_file_perms;
