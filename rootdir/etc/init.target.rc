@@ -136,6 +136,14 @@ on boot
     chmod 0666 /sys/class/thermal/thermal_message/temp_state
     chown system system /sys/class/thermal/thermal_message/temp_state
 
+    # Permissions for PowerHAL (libperfmgr) - Kernel 5.4
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq
+    chown system system /sys/class/kgsl/kgsl-3d0/min_clock_mhz
+    chown system system /sys/class/kgsl/kgsl-3d0/max_clock_mhz
+
 #add perm for calib
     chmod 0777 /data/vendor/camera
 
@@ -212,14 +220,6 @@ on property:ro.vendor.display.svi=1 && property:sys.boot_completed=1
 on property:sys.boot_completed=1
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
-
-    # Permissoes para o PowerHAL (libperfmgr) - Kernel 5.4
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq
-    chown system system /sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq
-    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
-    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1

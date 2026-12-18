@@ -49,23 +49,23 @@
         },
         {
             "Name": "GPUMinFreq",
-            "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
+            "Path": "/sys/class/kgsl/kgsl-3d0/min_clock_mhz",
             "Values": [
-                "266000000",
-                "390000000",
-                "490000000",
-                "650000000"
+                "266",
+                "390",
+                "490",
+                "650"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
         },
         {
             "Name": "GPUMaxFreq",
-            "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
+            "Path": "/sys/class/kgsl/kgsl-3d0/max_clock_mhz",
             "Values": [
-                "840000000",
-                "490000000",
-                "390000000"
+                "840",
+                "490",
+                "390"
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
@@ -93,7 +93,7 @@
         {
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "GPUMinFreq",
-            "Value": "490000000",
+            "Value": "490",
             "Duration": 0
         },
         {
@@ -117,7 +117,7 @@
         {
             "PowerHint": "FIXED_PERFORMANCE",
             "Node": "GPUMinFreq",
-            "Value": "650000000",
+            "Value": "650",
             "Duration": 0
         },
         {
@@ -135,7 +135,7 @@
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
-            "Value": "490000000",
+            "Value": "490",
             "Duration": 0
         },
         {
@@ -153,7 +153,7 @@
         {
             "PowerHint": "LOW_POWER",
             "Node": "GPUMaxFreq",
-            "Value": "390000000",
+            "Value": "390",
             "Duration": 0
         },
         {
