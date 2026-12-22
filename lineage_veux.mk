@@ -34,7 +34,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 #DSU loader
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.fflag.override.settings_dynamic_system=true \
-    persist.sys.fflag.override.settings_dynamic_system.list=https://raw.githubusercontent.com/joaopauloufal/MyDevices-OTA/refs/heads/master/builds/gsi.json
+    persist.sys.fflag.override.settings_dynamic_system.list=https://raw.githubusercontent.com/joaopauloufal/MyDevices-OTA/master/builds/gsi.json
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="veux_eea-user 13 TKQ1.221114.001 V816.0.13.0.TKCEUXM release-keys" \
