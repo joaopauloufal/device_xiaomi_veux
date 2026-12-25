@@ -111,12 +111,9 @@ public:
     static unique_ptr<LocIpcRecver>
             getLocIpcInetTcpRecver(const shared_ptr<ILocIpcListener>& listener,
                                    const char* serverName, int32_t port);
-    inline static unique_ptr<LocIpcRecver>
-            getLocIpcQrtrRecver(const shared_ptr<ILocIpcListener>& listener,
-                                int service, int instance) {
-        const shared_ptr<LocIpcQrtrWatcher> qrtrWatcher = nullptr;
-        return getLocIpcQrtrRecver(listener, service, instance, qrtrWatcher);
-    }
+    static unique_ptr<LocIpcRecver>
+    getLocIpcQrtrRecver(const shared_ptr<ILocIpcListener>& listener,
+                        int service, int instance);
     static unique_ptr<LocIpcRecver>
             getLocIpcQrtrRecver(const shared_ptr<ILocIpcListener>& listener,
                                 int service, int instance,
@@ -166,9 +163,7 @@ public:
     inline bool sendData(const uint8_t data[], uint32_t length, int32_t msgId) const {
         return isSendable() && (send(data, length, msgId) > 0);
     }
-    virtual unique_ptr<LocIpcRecver> getRecver(const shared_ptr<ILocIpcListener>& listener __unused) {
-        return nullptr;
-    }
+    virtual unique_ptr<LocIpcRecver> getRecver(const shared_ptr<ILocIpcListener>& listener);
     inline virtual void copyDestAddrFrom(const LocIpcSender& otherSender __unused) {}
 };
 
